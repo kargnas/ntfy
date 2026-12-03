@@ -6,6 +6,9 @@ base-url: "https://ntfy.zz.gg"
 listen-http: ":8080"
 cache-file: "/var/lib/ntfy/cache.db"
 auth-file: "/var/lib/ntfy/user.db"
+# Agents attach screenshots such as login QR codes. Size and expiry limits stay at ntfy's
+# defaults (5G total, 15M per file, deleted after 3h); the 5G total fits on the volume.
+attachment-cache-dir: "/var/lib/ntfy/attachments"
 
 # Private server: anonymous visitors can neither publish nor subscribe.
 auth-default-access: "deny-all"

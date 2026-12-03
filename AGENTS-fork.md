@@ -16,7 +16,7 @@
   - Dockerfile 경로 `railway/Dockerfile`, 헬스체크 `/v1/health`(타임아웃 300초), 재시작 정책 `ON_FAILURE`(최대 10회)
 - 도메인은 `https://ntfy.zz.gg`이다. Cloudflare `zz.gg` 존에 DNS only CNAME으로 연결한다.
 - `main`에 push하면 Railway가 `railway/Dockerfile`로 빌드해서 바로 배포한다. upstream 동기화 머지도 push하는 순간 배포된다.
-- 메시지 캐시와 사용자 DB는 `/var/lib/ntfy` 볼륨에 있다.
+- 메시지 캐시, 사용자 DB, 첨부 파일(`attachments/`, 3시간 뒤 삭제)은 `/var/lib/ntfy` 볼륨에 있다.
 - 비공개 서버다(`auth-default-access: deny-all`). 사용자와 토큰은 볼륨의 DB에 있으므로 컨테이너 안에서 CLI로 관리한다. `railway ssh`를 쓰려면 Railway에 SSH 키가 등록되어 있어야 한다(`railway ssh keys add`).
   - 사용자 목록: `railway ssh --service ntfy -- ntfy user list`
   - 사용자 추가: `railway ssh --service ntfy -- sh -c 'NTFY_PASSWORD=<password> ntfy user add <user>'`
